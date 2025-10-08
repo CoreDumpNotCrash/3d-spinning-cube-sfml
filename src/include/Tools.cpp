@@ -1,15 +1,6 @@
 #include "Tools.hpp"
 #include <cmath>
 
-struct Point2D
-{
-  float x, y;
-};
-struct Point3D
-{
-  float x, y, z;
-};
-
 Point2D project_point(float distance, Point3D point, float scale)
 {
   return {
