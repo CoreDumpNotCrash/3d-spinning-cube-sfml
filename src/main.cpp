@@ -29,6 +29,8 @@ int main()
     float cube_size = 25.f;
     float distance = 3.f;
 
+    bool dark_theme = true;
+
     while (window.isOpen())
     {
         while (const std::optional event = window.pollEvent())
@@ -37,7 +39,14 @@ int main()
                 window.close();
         }
 
-        window.clear(sf::Color::White);
+        if (dark_theme)
+        {
+            window.clear(sf::Color::Black);
+        }
+        else
+        {
+            window.clear(sf::Color::White);
+        }
 
         Point3D rotated[vertices.size()];
         Point2D projected[vertices.size()];
@@ -61,13 +70,21 @@ int main()
             sf::Vertex line[2];
             line[0].position = sf::Vector2f(projected[edge.first].x, projected[edge.first].y);
             line[1].position = sf::Vector2f(projected[edge.second].x, projected[edge.second].y);
-            line[0].color = sf::Color::Black;
-            line[1].color = sf::Color::Black;
+            if (dark_theme)
+            {
+                line[0].color = sf::Color::White;
+                line[1].color = sf::Color::White;
+            } 
+            else
+            {
+                line[0].color = sf::Color::Black;
+                line[1].color = sf::Color::Black;
+            }
             window.draw(line, 2, sf::PrimitiveType::Lines);
         }
 
-        angleX += 0.02f;
-        angleY += 0.02f;
+        angleX += 0.01f;
+        angleY += 0.01f;
         angleZ += 0.01f;
 
         window.display();

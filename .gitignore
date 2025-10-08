@@ -2,3 +2,8 @@
 
 build/
 dist/
+
+# IDE/Code editors stuff
+
+.vscode
+.idea
