@@ -39,14 +39,8 @@ int main()
                 window.close();
         }
 
-        if (dark_theme)
-        {
-            window.clear(sf::Color::Black);
-        }
-        else
-        {
-            window.clear(sf::Color::White);
-        }
+        
+        window.clear(dark_theme? sf::Color::Black : sf::Color::White);
 
         Point3D rotated[vertices.size()];
         Point2D projected[vertices.size()];
@@ -70,16 +64,10 @@ int main()
             sf::Vertex line[2];
             line[0].position = sf::Vector2f(projected[edge.first].x, projected[edge.first].y);
             line[1].position = sf::Vector2f(projected[edge.second].x, projected[edge.second].y);
-            if (dark_theme)
-            {
-                line[0].color = sf::Color::White;
-                line[1].color = sf::Color::White;
-            } 
-            else
-            {
-                line[0].color = sf::Color::Black;
-                line[1].color = sf::Color::Black;
-            }
+
+            line[0].color = dark_theme? sf::Color::White : sf::Color::Black;
+            line[1].color = dark_theme? sf::Color::White : sf::Color::Black;
+
             window.draw(line, 2, sf::PrimitiveType::Lines);
         }
 
